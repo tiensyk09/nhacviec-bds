@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nhacviec-bds",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Muốn đổi địa chỉ thì sửa dòng dưới, rồi sửa cả Redirect URI trong Google Console
+  "routes": [{ "pattern": "bds.tubecreate.com", "custom_domain": true }],
+  "workers_dev": false,
+  // Người khác dùng lại mã nguồn này: xoá hai mã id bên dưới, Wrangler sẽ tự tạo mới
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "3932142835144e51b024bfa612b6d1fd" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "nhacviec-bds", "database_id": "c3272d00-14bf-4782-b3c0-25ceefe540f8" }],
+  "vars": {
+    // "1": ai đăng nhập Gmail cũng dùng được ngay. "0": bạn phải bấm Duyệt trong /quan-tri
+    "TU_DUYET": "0",
+    "LIEN_HE": "",
+    // Số tài khoản đồng bộ mỗi lượt cron (gói Cloudflare miễn phí nên để 3)
+    "CRON_MOI_LUOT": "3"
+  },
+  // 4:00 - 6:55 sáng giờ Việt Nam, 5 phút một lượt
+  "triggers": { "crons": ["*/5 21-23 * * *"] },
+  "observability": { "enabled": true }
+}

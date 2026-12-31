@@ -1,0 +1,4 @@
+node_modules
+.wrangler
+.dev.vars
+KHOA-QUAN-TRI.txt
