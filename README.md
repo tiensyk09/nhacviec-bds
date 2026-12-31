@@ -12,11 +12,11 @@ Cloudflare tự build mỗi khi nhánh `main` trên GitHub thay đổi. Nối m�
 | `GOOGLE_CLIENT_ID` | Lấy từ Google Console |
 | `GOOGLE_CLIENT_SECRET` | Lấy từ Google Console |
 
-3. Mở `https://bds.tubecreate.com/quan-tri`.
+3. Mở `https://nhacviec-bds.tiensyk09.workers.dev/quan-tri`.
 
 Không bao giờ đưa 4 giá trị này lên GitHub. Cách khác là cài từ máy tính: chạy `CAI-DAT.bat`.
 
-Đổi tên miền: sửa `routes` trong `wrangler.jsonc`, và sửa Redirect URI trong Google Console thành `https://TÊN-MIỀN/google/callback`.
+Dùng tên miền riêng: thêm `routes` theo ghi chú trong `wrangler.jsonc`, và thêm Redirect URI trong Google Console là `https://TÊN-MIỀN/google/callback`.
 
 `wrangler.jsonc`: đặt `LIEN_HE` thành email của bạn (hiện trong trang quyền riêng tư). `TU_DUYET` = "1" nếu muốn ai đăng nhập Gmail cũng dùng được ngay. Sửa xong đẩy lên GitHub là Cloudflare tự cập nhật.
 
@@ -24,17 +24,17 @@ Không bao giờ đưa 4 giá trị này lên GitHub. Cách khác là cài từ 
 | Mục | Giá trị |
 |---|---|
 | API cần bật | Google Sheets API, Google Calendar API |
-| Home page | `https://bds.tubecreate.com` |
-| Privacy policy | `https://bds.tubecreate.com/chinh-sach` |
-| Terms | `https://bds.tubecreate.com/dieu-khoan` |
-| Redirect URI | `https://bds.tubecreate.com/google/callback` |
+| Home page | `https://nhacviec-bds.tiensyk09.workers.dev` |
+| Privacy policy | `https://nhacviec-bds.tiensyk09.workers.dev/chinh-sach` |
+| Terms | `https://nhacviec-bds.tiensyk09.workers.dev/dieu-khoan` |
+| Redirect URI | `https://nhacviec-bds.tiensyk09.workers.dev/google/callback` |
 | Scopes | `openid`, `.../auth/userinfo.email`, `.../auth/drive.file`, `.../auth/calendar.app.created` |
 
 - Trạng thái **Testing**: chỉ Gmail trong danh sách Test users vào được, và sau 7 ngày phải đăng nhập lại.
 - Dùng thật: bấm **Publish app**, rồi gửi Google xét duyệt (verification). Khi chưa duyệt, khách có thể thấy màn hình cảnh báo và tổng số người bị giới hạn ở 100.
 
 ## 3. Gửi cho môi giới
-> 1. Mở phần Connectors trong ứng dụng AI, chọn thêm connector tuỳ chỉnh, dán: `https://bds.tubecreate.com/mcp`
+> 1. Mở phần Connectors trong ứng dụng AI, chọn thêm connector tuỳ chỉnh, dán: `https://nhacviec-bds.tiensyk09.workers.dev/mcp`
 > 2. Bấm kết nối, đăng nhập Google, tích đủ cả hai quyền.
 > 3. Trên iPhone, cài ứng dụng Google Calendar, đăng nhập đúng Gmail đó và bật thông báo.
 > 4. Nói thử: "Lưu khách chị Lan 0903 123 456, tìm nhà Gò Vấp tầm 3 tỷ 2".

@@ -4,12 +4,15 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
-  // Muốn đổi địa chỉ thì sửa dòng dưới, rồi sửa cả Redirect URI trong Google Console
-  "routes": [{ "pattern": "bds.tubecreate.com", "custom_domain": true }],
-  "workers_dev": false,
+  // Địa chỉ: https://nhacviec-bds.tiensyk09.workers.dev
+  // Muốn dùng tên miền riêng (phải nằm trong cùng tài khoản Cloudflare) thì thêm dòng:
+  //   "routes": [{ "pattern": "bds.ten-mien.com", "custom_domain": true }],
+  // rồi thêm https://bds.ten-mien.com/google/callback vào Redirect URI trong Google Console
+  "workers_dev": true,
+  "preview_urls": false,
   // Người khác dùng lại mã nguồn này: xoá hai mã id bên dưới, Wrangler sẽ tự tạo mới
-  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "3932142835144e51b024bfa612b6d1fd" }],
-  "d1_databases": [{ "binding": "DB", "database_name": "nhacviec-bds", "database_id": "c3272d00-14bf-4782-b3c0-25ceefe540f8" }],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "6115f9550a134261a0c539e3f4c4f5a7" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "nhacviec-bds", "database_id": "6587ef56-e190-40a7-ba61-c961f8480ef9" }],
   "vars": {
     // "1": ai đăng nhập Gmail cũng dùng được ngay. "0": bạn phải bấm Duyệt trong /quan-tri
     "TU_DUYET": "0",
